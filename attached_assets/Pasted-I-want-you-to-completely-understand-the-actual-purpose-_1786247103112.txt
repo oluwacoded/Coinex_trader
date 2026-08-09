@@ -1,0 +1,592 @@
+I want you to completely understand the actual purpose of this project before developing anything else.
+
+This website is supposed to be an AUTONOMOUS AI TRADING BOT FOR COINEX.
+
+It is NOT just a dashboard.
+It is NOT just a market analyzer.
+It is NOT a screen showing charts and numbers.
+
+The main purpose is:
+
+I connect my CoinEx account → deposit money → press START BOT → the AI trades for me automatically.
+
+I do not want to manually choose every coin, entry, stop loss, take profit or trade.
+
+The AI should do ALL of that itself.
+
+⸻
+
+MAIN BUTTON
+
+The website needs an extremely obvious button:
+
+🚀 START AI TRADING
+
+And:
+
+🛑 STOP BOT
+
+When I press START AI TRADING, the entire trading system starts operating automatically.
+
+The bot should:
+
+* Scan the crypto market
+* Decide what coins are worth trading
+* Analyze multiple timeframes
+* Find potential entries
+* Decide LONG or SHORT
+* Calculate the best entry
+* Calculate position size
+* Calculate stop loss
+* Calculate take profit
+* Calculate risk/reward
+* Execute the order through CoinEx
+* Monitor the position
+* Move/manage stops when appropriate
+* Take partial profits when appropriate
+* Close trades when its analysis says the trade is finished
+* Continue searching for the next opportunity
+
+I should not have to sit there manually watching charts.
+
+⸻
+
+MAKE THE AI THINK BEFORE EVERY TRADE
+
+I want this to use multiple AI systems/agents, not one simple AI.
+
+You can introduce as many AI models/agents as are useful.
+
+They should work together like a professional trading team.
+
+For every potential trade, have different AI agents analyze the opportunity independently.
+
+For example:
+
+MARKET ANALYST AI
+
+Studies:
+
+* Market structure
+* Trends
+* Support/resistance
+* Breakouts
+* Liquidity
+* Price action
+
+It gives its opinion.
+
+⸻
+
+TECHNICAL ANALYST AI
+
+Studies:
+
+* RSI
+* MACD
+* EMA
+* SMA
+* Bollinger Bands
+* ATR
+* Volume
+* VWAP
+* Other useful indicators
+
+It gives its opinion.
+
+⸻
+
+MOMENTUM AI
+
+Determines:
+
+* Momentum
+* Strength
+* Weakness
+* Reversal probability
+* Breakout strength
+* Volume confirmation
+
+⸻
+
+SENTIMENT / NEWS AI
+
+Where reliable data is available, analyze:
+
+* Market sentiment
+* Major crypto news
+* Macro events
+* Sudden market-moving events
+
+Determine whether the environment supports or contradicts the trade.
+
+⸻
+
+PATTERN AI
+
+Look for:
+
+* Breakouts
+* Reversals
+* Continuations
+* Chart structures
+* Historical patterns
+
+⸻
+
+RISK AI
+
+Calculate:
+
+* Position size
+* Stop loss
+* Take profit
+* Risk/reward
+* Volatility
+* Account exposure
+
+⸻
+
+DEVIL’S ADVOCATE AI
+
+This AI should specifically try to prove the trade is WRONG.
+
+It should ask:
+
+“Why should we NOT take this trade?”
+
+It searches for weaknesses in the proposed setup.
+
+⸻
+
+FINAL DECISION AI
+
+This AI receives all the other analyses.
+
+It compares their arguments.
+
+It can decide:
+
+BUY/LONG
+
+SELL/SHORT
+
+or
+
+NO TRADE
+
+It should explain why it reached the decision.
+
+⸻
+
+THE AI SHOULD ACTUALLY MAKE THE TRADE
+
+After the final decision, the system should automatically create a complete trade plan.
+
+Example:
+
+COIN:
+BTC/USDT
+
+DIRECTION:
+LONG
+
+ENTRY:
+$XX,XXX
+
+STOP LOSS:
+$XX,XXX
+
+TAKE PROFIT:
+$XX,XXX
+
+POSITION SIZE:
+$XX
+
+RISK/REWARD:
+1:3
+
+CONFIDENCE:
+87%
+
+Then the execution engine sends the order to CoinEx.
+
+I do NOT want a button saying:
+
+“Here’s a possible BTC trade.”
+
+I want:
+
+THE BOT ACTUALLY EXECUTES THE TRADE.
+
+⸻
+
+SMART TAKE PROFIT
+
+The bot should not simply use a random fixed percentage.
+
+It should calculate TP based on:
+
+* Market structure
+* Volatility
+* ATR
+* Resistance/support
+* Momentum
+* Liquidity
+* Risk/reward
+* Current market conditions
+
+It should be capable of:
+
+* Taking partial profit
+* Moving stop loss
+* Locking profit
+* Trailing a position
+* Closing early if the original trade thesis becomes invalid
+
+⸻
+
+SMART STOP LOSS
+
+The bot should calculate SL intelligently based on the trade setup.
+
+It should consider:
+
+* Market structure
+* Volatility
+* ATR
+* Swing highs/lows
+* Liquidity
+* Entry location
+
+The stop loss should be automatically attached/managed.
+
+⸻
+
+SMART POSITION SIZE
+
+The bot should calculate how much of the account to put into each trade.
+
+It should NOT simply use the entire wallet.
+
+Position sizing should depend on:
+
+* Account balance
+* Stop-loss distance
+* Volatility
+* Trade confidence
+* Current exposure
+* Current open positions
+
+⸻
+
+THE BOT SHOULD DECIDE WHAT TO TRADE
+
+I don’t want to manually tell it:
+
+“Trade BTC.”
+
+The bot should scan available CoinEx markets and identify opportunities itself.
+
+For example:
+
+Scanning…
+
+BTC/USDT
+ETH/USDT
+SOL/USDT
+XRP/USDT
+DOGE/USDT
+…
+
+Then it ranks opportunities.
+
+Example:
+
+BTC/USDT — 87%
+ETH/USDT — 81%
+SOL/USDT — 76%
+XRP/USDT — 54%
+
+It selects the strongest opportunity according to its strategy.
+
+⸻
+
+AI TRADING TERMINAL
+
+I specifically want a terminal where I can watch the AI work.
+
+It should continuously display real-time logs.
+
+Example:
+
+[04:21:03] AI TRADER STARTED
+[04:21:04] Connected to CoinEx
+[04:21:05] Account balance detected: ₦15,000
+[04:21:06] Scanning markets...
+[04:21:09] BTC/USDT detected as potential setup
+[04:21:10] Market Structure AI → BULLISH
+[04:21:10] Technical AI → BULLISH
+[04:21:11] Momentum AI → BULLISH
+[04:21:11] Pattern AI → BULLISH
+[04:21:12] Sentiment AI → NEUTRAL/BULLISH
+[04:21:12] Risk AI calculating position...
+[04:21:13] Devil's Advocate AI challenging setup...
+[04:21:14] Final Decision AI reviewing all opinions...
+[04:21:15] FINAL DECISION → LONG
+[04:21:15] Entry calculated
+[04:21:15] Stop Loss calculated
+[04:21:15] Take Profit calculated
+[04:21:15] Position size calculated
+[04:21:16] Executing order...
+[04:21:17] ORDER FILLED
+[04:21:17] Position monitoring started
+[04:21:30] Monitoring BTC/USDT...
+[04:22:04] Momentum increasing
+[04:22:06] Adjusting trade management...
+[04:23:10] TP1 reached
+[04:23:10] Partial profit taken
+[04:23:11] Stop loss adjusted
+...
+
+I want to SEE the bot thinking, analyzing and acting.
+
+⸻
+
+DECISION LOG
+
+Every trade needs a complete explanation.
+
+For every trade store:
+
+* Coin
+* Direction
+* Entry
+* Exit
+* Stop loss
+* Take profit
+* Position size
+* PnL
+* Fees
+* Time opened
+* Time closed
+* AI opinions
+* Final decision
+* Reason for entering
+* Reason for exiting
+
+I should be able to click a trade and see exactly why the AI took it.
+
+⸻
+
+CONTINUOUS AUTONOMOUS OPERATION
+
+Once I press START BOT, it should continuously operate.
+
+The workflow is:
+
+SCAN
+
+↓
+
+FIND OPPORTUNITY
+
+↓
+
+ANALYZE
+
+↓
+
+MULTIPLE AI AGENTS THINK
+
+↓
+
+COMPARE THEIR ANALYSIS
+
+↓
+
+FINAL AI DECISION
+
+↓
+
+CALCULATE ENTRY
+
+↓
+
+CALCULATE POSITION SIZE
+
+↓
+
+CALCULATE STOP LOSS
+
+↓
+
+CALCULATE TAKE PROFIT
+
+↓
+
+EXECUTE
+
+↓
+
+MONITOR
+
+↓
+
+MANAGE POSITION
+
+↓
+
+TAKE PROFIT / STOP LOSS / EXIT
+
+↓
+
+RECORD RESULT
+
+↓
+
+SCAN AGAIN
+
+The bot should continue this cycle automatically.
+
+⸻
+
+IMPORTANT
+
+I don’t want the current interface where I have to stare at confusing numbers.
+
+The website needs to be straightforward.
+
+When I open it, I should immediately understand:
+
+ACCOUNT BALANCE
+
+BOT STATUS
+
+CURRENT PNL
+
+OPEN TRADES
+
+AI ACTIVITY
+
+TRADING TERMINAL
+
+START BOT
+
+STOP BOT
+
+The primary purpose of the entire application must be obvious within seconds.
+
+⸻
+
+AI STACK
+
+Use whatever combination of AI models is appropriate.
+
+You can introduce multiple AI models instead of relying on one model.
+
+Different models can specialize in:
+
+* Technical analysis
+* Market structure
+* Pattern recognition
+* Sentiment
+* Risk analysis
+* Trade validation
+* Final decision-making
+
+The system should make the different AI agents communicate through structured outputs rather than sending random text between them.
+
+Each AI should return structured information such as:
+
+{
+  "decision": "LONG",
+  "confidence": 0.87,
+  "reasons": [],
+  "risks": [],
+  "invalidations": []
+}
+
+Then the final decision engine combines those outputs.
+
+⸻
+
+THE BOT MUST BE AUTONOMOUS
+
+I don’t want the AI to constantly ask me:
+
+“Should I trade?”
+
+“Should I buy?”
+
+“Should I close?”
+
+“Should I move the stop?”
+
+The whole reason I’m building this is for the AI to make those decisions itself.
+
+I press:
+
+START BOT
+
+Then the AI takes over the trading process.
+
+I can watch everything from the terminal, but I shouldn’t have to manually operate every trade.
+
+⸻
+
+REAL COINEX CONNECTION
+
+Connect the actual trading engine to CoinEx.
+
+The backend must handle:
+
+* Authentication
+* Market data
+* Account balance
+* Open orders
+* Open positions
+* Order placement
+* Order cancellation
+* TP/SL management
+* Trade history
+
+The frontend should communicate with the backend.
+
+Never expose CoinEx secret credentials in frontend code.
+
+⸻
+
+DO NOT BUILD A DEMO
+
+I don’t want fake balances.
+
+I don’t want fake trades.
+
+I don’t want fake AI messages.
+
+I don’t want buttons that only animate.
+
+I don’t want a dashboard pretending to trade.
+
+Build the actual system.
+
+If something is currently incomplete in the repository, implement it.
+
+If the architecture needs to change, change it.
+
+If an AI service needs to be added, integrate it.
+
+If a trading engine needs to be created, create it.
+
+If the current UI doesn’t make the purpose obvious, redesign it.
+
+The finished application should function as:
+
+AN AUTONOMOUS MULTI-AI COINEX TRADING BOT
+
+The entire point is:
+
+I FUND THE ACCOUNT → I START THE BOT → MULTIPLE AI SYSTEMS ANALYZE THE MARKET → THE SYSTEM MAKES THE DECISION → CALCULATES ENTRY/TP/SL/POSITION SIZE → EXECUTES THE TRADE → MANAGES THE TRADE → CLOSES IT → LEARNS FROM THE RESULT → SEARCHES FOR THE NEXT OPPORTUNITY.
+
+That is the product I want you to build.

@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: trading
+    description: Trading bot controls and observability
 paths:
   /healthz:
     get:
@@ -24,6 +26,82 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /trading/status:
+    get:
+      operationId: getTradingStatus
+      tags: [trading]
+      summary: Get trading bot status
+      responses:
+        "200":
+          description: Current trading bot snapshot
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TradingStatus"
+  /trading/logs:
+    get:
+      operationId: getTradingLogs
+      tags: [trading]
+      summary: Get recent trading terminal logs
+      responses:
+        "200":
+          description: Recent terminal events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TradingLog"
+  /trading/start:
+    post:
+      operationId: startTradingBot
+      tags: [trading]
+      summary: Start the trading bot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TradingStartInput"
+      responses:
+        "200":
+          description: Updated bot status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TradingStatus"
+        "409":
+          description: Bot cannot start under current safety conditions
+  /trading/stop:
+    post:
+      operationId: stopTradingBot
+      tags: [trading]
+      summary: Stop the trading bot
+      responses:
+        "200":
+          description: Updated bot status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TradingStatus"
+  /trading/settings:
+    patch:
+      operationId: updateTradingSettings
+      tags: [trading]
+      summary: Update risk and execution settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TradingSettingsUpdate"
+      responses:
+        "200":
+          description: Updated trading status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TradingStatus"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +111,93 @@ components:
           type: string
       required:
         - status
+    TradingMode:
+      type: string
+      enum: [paper, live]
+    BotState:
+      type: string
+      enum: [stopped, running, paused, blocked]
+    PositionSide:
+      type: string
+      enum: [long, short]
+    TradingAgent:
+      type: object
+      properties:
+        name: { type: string }
+        label: { type: string }
+        state: { type: string }
+        score: { type: number }
+        summary: { type: string }
+      required: [name, label, state, score, summary]
+    TradingLog:
+      type: object
+      properties:
+        id: { type: string }
+        timestamp: { type: string }
+        level: { type: string, enum: [info, success, warn, error] }
+        message: { type: string }
+      required: [id, timestamp, level, message]
+    OpenPosition:
+      type: object
+      properties:
+        symbol: { type: string }
+        side: { $ref: "#/components/schemas/PositionSide" }
+        entry: { type: number }
+        mark: { type: number }
+        pnl: { type: number }
+        pnlPercent: { type: number }
+        stopLoss: { type: number }
+        takeProfit: { type: number }
+        size: { type: number }
+      required: [symbol, side, entry, mark, pnl, pnlPercent, stopLoss, takeProfit, size]
+    TradingStatus:
+      type: object
+      properties:
+        state: { $ref: "#/components/schemas/BotState" }
+        mode: { $ref: "#/components/schemas/TradingMode" }
+        exchange: { type: string }
+        connected: { type: boolean }
+        balance: { type: number }
+        startingBalance: { type: number }
+        currentPnl: { type: number }
+        dailyLoss: { type: number }
+        maxDailyLoss: { type: number }
+        riskPerTrade: { type: number }
+        openPositions:
+          type: array
+          items: { $ref: "#/components/schemas/OpenPosition" }
+        agents:
+          type: array
+          items: { $ref: "#/components/schemas/TradingAgent" }
+        lastDecision: { type: ["string", "null"] }
+        lastDecisionReason: { type: ["string", "null"] }
+        updatedAt: { type: string }
+      required:
+        - state
+        - mode
+        - exchange
+        - connected
+        - balance
+        - startingBalance
+        - currentPnl
+        - dailyLoss
+        - maxDailyLoss
+        - riskPerTrade
+        - openPositions
+        - agents
+        - lastDecision
+        - lastDecisionReason
+        - updatedAt
+    TradingStartInput:
+      type: object
+      properties:
+        mode: { $ref: "#/components/schemas/TradingMode" }
+        acknowledgeRisk: { type: boolean }
+      required: [mode, acknowledgeRisk]
+    TradingSettingsUpdate:
+      type: object
+      properties:
+        mode: { $ref: "#/components/schemas/TradingMode" }
+        riskPerTrade: { type: number, minimum: 0.1, maximum: 2 }
+        maxDailyLoss: { type: number, minimum: 1, maximum: 10 }
 

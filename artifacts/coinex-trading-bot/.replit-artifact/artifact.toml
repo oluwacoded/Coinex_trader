@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "CoinEx AI Trading Bot"
+description = "A straightforward CoinEx trading control center with a paper-trading-first autonomous workflow, visible AI decision logs, risk controls, and a secure path toward live execution."
+version = "1.0.0"
+id = "artifacts/coinex-trading-bot"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24015
+
+[services.development]
+run = "pnpm --filter @workspace/coinex-trading-bot run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/coinex-trading-bot", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/coinex-trading-bot/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24015"
+BASE_PATH = "/"
