@@ -1,0 +1,1 @@
+- [Trading safety boundary](trading-safety-boundary.md) — paper mode must remain the default; live execution requires server-side exchange verification and explicit risk acknowledgement.
